@@ -27,18 +27,6 @@ class ApnChannelTestAuthProvider implements AuthProviderInterface
     }
 }
 
-class ApnChannelTestClientFactory extends ClientFactory
-{
-    public function __construct(public PushOkClient $client)
-    {
-    }
-
-    public function instance(): PushOkClient
-    {
-        return $this->client;
-    }
-}
-
 /** Records what would be sent instead of calling Apple, answering with the responses it is given per token. */
 class ApnChannelHarness extends ApnChannel
 {
@@ -144,7 +132,10 @@ function apn_channel(array &$failed = []): ApnChannelHarness
         $failed[] = $event->data;
     });
 
-    return new ApnChannelHarness(new ApnChannelTestClientFactory(new PushOkClient(new ApnChannelTestAuthProvider(), true)), $events);
+    $container = new Container();
+    $container->instance(PushOkClient::class, new PushOkClient(new ApnChannelTestAuthProvider(), true));
+
+    return new ApnChannelHarness($container, $events, new ApnAdapter());
 }
 
 afterEach(function () {
