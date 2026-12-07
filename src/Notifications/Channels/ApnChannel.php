@@ -47,7 +47,7 @@ class ApnChannel extends BaseApnChannel
 
             try {
                 // The configured service for most; Apple's sandbox for devices that registered as development builds.
-                $client    = $production === null ? ($message->client ?? $this->factory->instance()) : PushNotification::getApnClient($production);
+                $client    = $production === null ? ($message->client ?? $this->container->make(\Pushok\Client::class)) : PushNotification::getApnClient($production);
                 $responses = array_merge($responses, $this->sendNotifications($client, $message, $group));
             } catch (\Throwable $e) {
                 report($e);
