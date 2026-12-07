@@ -1,6 +1,7 @@
 <?php
 
 use Fleetbase\Notifications\Channels\ApnChannel;
+use Illuminate\Container\Container;
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Events\Dispatcher;
@@ -8,7 +9,7 @@ use Illuminate\Notifications\Events\NotificationFailed;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Facade;
 use NotificationChannels\Apn\ApnMessage;
-use NotificationChannels\Apn\ClientFactory;
+use NotificationChannels\Apn\ApnAdapter;
 use Pushok\AuthProviderInterface;
 use Pushok\Client as PushOkClient;
 use Pushok\Response as PushOkResponse;
