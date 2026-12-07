@@ -29,8 +29,8 @@ class PushNotification
             ->title($title)
             ->body($body);
 
-        foreach ($data as $key => $value) {
-            $message->custom($key, $value);
+        if ($data !== []) {
+            $message->custom($data);
         }
 
         if ($action) {
