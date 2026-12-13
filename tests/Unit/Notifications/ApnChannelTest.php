@@ -1,14 +1,15 @@
 <?php
 
 use Fleetbase\Notifications\Channels\ApnChannel;
+use Illuminate\Container\Container;
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Notifications\Events\NotificationFailed;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Facade;
+use NotificationChannels\Apn\ApnAdapter;
 use NotificationChannels\Apn\ApnMessage;
-use NotificationChannels\Apn\ClientFactory;
 use Pushok\AuthProviderInterface;
 use Pushok\Client as PushOkClient;
 use Pushok\Response as PushOkResponse;
@@ -24,18 +25,6 @@ class ApnChannelTestAuthProvider implements AuthProviderInterface
 {
     public function authenticateClient(Pushok\Request $request)
     {
-    }
-}
-
-class ApnChannelTestClientFactory extends ClientFactory
-{
-    public function __construct(public PushOkClient $client)
-    {
-    }
-
-    public function instance(): PushOkClient
-    {
-        return $this->client;
     }
 }
 
@@ -144,7 +133,10 @@ function apn_channel(array &$failed = []): ApnChannelHarness
         $failed[] = $event->data;
     });
 
-    return new ApnChannelHarness(new ApnChannelTestClientFactory(new PushOkClient(new ApnChannelTestAuthProvider(), true)), $events);
+    $container = new Container();
+    $container->instance(PushOkClient::class, new PushOkClient(new ApnChannelTestAuthProvider(), true));
+
+    return new ApnChannelHarness($container, $events, new ApnAdapter());
 }
 
 afterEach(function () {
