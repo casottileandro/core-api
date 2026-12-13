@@ -22,7 +22,7 @@
         "aaronfrancis/fast-paginate": "^2.0",
         "aws/aws-sdk-php-laravel": "^3.7",
         "edamov/pushok": "^0.19.1",
-        "fleetbase/countries": "^0.9.0",
+        "fleetbase/countries": "dev-fix/json5-security as 0.9.0",
         "fleetbase/laravel-mysql-spatial": "^2.0",
         "fleetbase/twilio": "^6.0",
         "giggsey/libphonenumber-for-php": "^8.13",
@@ -90,6 +90,12 @@
             "Fleetbase\\Tests\\": "tests/"
         }
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/casottileandro/countries"
+        }
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
