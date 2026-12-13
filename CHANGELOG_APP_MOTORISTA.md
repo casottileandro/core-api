@@ -10,3 +10,7 @@
 
 - Adaptado o payload de notificações APNs à API da versão 6: dados personalizados e ação seguem no campo `custom`. O CI do Core API (execução 47938924422) concluiu com sucesso, incluindo instalação, auditoria, testes e cobertura.
 - Ainda é necessário validar um envio APNs real em ambiente de teste com credenciais próprias antes de considerar a atualização pronta para publicação.
+
+## Correção do Countries — 13 de dezembro de 2026
+
+- O manifesto passou a resolver o fork `countries` corrigido (JSON5 3.1). Instalação, auditoria, lint e verificação de data passaram no PHP CI 49060917399; suíte e cobertura ainda em execução.
